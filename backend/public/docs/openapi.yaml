@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: PropNest Real Estate & CRM API
+  version: 1.0.0
+  description: Centralized REST API v1 for the Public Website, Buyer/Seller Portals, Admin Web App, and Admin React Native Mobile App.
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /masters:
+    get: { summary: Public & CRM master lookups, responses: { '200': { description: OK } } }
+  /locations:
+    get: { summary: Filterable location hierarchy, responses: { '200': { description: OK } } }
+  /settings/public:
+    get: { summary: Public website & social settings, responses: { '200': { description: OK } } }
+  /properties:
+    get: { summary: Search approved & published properties (never exposes seller details), responses: { '200': { description: OK } } }
+  /properties/{id}:
+    get:
+      summary: Public property details
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { '200': { description: OK } }
+  /auth/otp/send:
+    post: { summary: Send registration or password-reset OTP, responses: { '200': { description: OK } } }
+  /auth/otp/verify:
+    post: { summary: Verify OTP and issue single-use otp_token, responses: { '200': { description: OK } } }
+  /auth/register/buyer:
+    post: { summary: Register buyer with verified otp_token, responses: { '201': { description: Created } } }
+  /auth/register/seller:
+    post: { summary: Register seller with verified otp_token, responses: { '201': { description: Created } } }
+  /auth/login:
+    post: { summary: Login (pass app=admin for staff/mobile), responses: { '200': { description: OK } } }
+  /auth/logout:
+    post: { summary: Revoke token and deactivate device token, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /auth/me:
+    get: { summary: Current authenticated user & permissions, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /buyer/enquiries:
+    get: { summary: Buyer enquiry list (status only), security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+    post: { summary: Submit property enquiry, security: [{ bearerAuth: [] }], responses: { '201': { description: Created } } }
+  /seller/properties:
+    get: { summary: Seller own properties, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+    post: { summary: Submit new property (PENDING_APPROVAL), security: [{ bearerAuth: [] }], responses: { '201': { description: Created } } }
+  /admin/dashboard:
+    get: { summary: Admin & mobile dashboard statistics, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /admin/properties:
+    get: { summary: Admin property list, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /admin/properties/{id}/action:
+    post:
+      summary: Approve, Publish, Schedule, Reject, Request Changes, Suspend, Archive, Mark Sold
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { '200': { description: OK } }
+  /admin/enquiries:
+    get: { summary: Role-scoped CRM enquiry list, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /admin/enquiries/{id}/activities:
+    post:
+      summary: Append call/discussion activity to CRM timeline
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { '201': { description: Created } }
+  /admin/enquiries/{id}/won:
+    post:
+      summary: Mark enquiry WON and record deal closure
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { '200': { description: OK } }
+  /admin/enquiries/{id}/lost:
+    post:
+      summary: Mark enquiry LOST with mandatory reason
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { '200': { description: OK } }
+  /admin/followups:
+    get: { summary: Follow-ups (tab=today|overdue|upcoming|completed|all), security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /admin/site-visits:
+    get: { summary: Site visits list, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /notifications:
+    get: { summary: In-app notifications, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
+  /device-tokens:
+    post: { summary: Register FCM push device token, security: [{ bearerAuth: [] }], responses: { '200': { description: OK } } }
