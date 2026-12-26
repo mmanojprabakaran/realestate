@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "SANVEEN Admin",
+    "slug": "sanveen-admin",
+    "version": "1.0.3",
+    "orientation": "portrait",
+    "icon": "./assets/logo.jpg",
+    "splash": {
+      "image": "./assets/logo.jpg",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.sanveen.admin",
+      "versionCode": 4,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.jpg",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.sanveen.admin"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SANVEEN Admin needs photo access to upload property pictures."
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://infodharma.in/sanveen/backend/public/api/v1"
+    }
+  }
+}

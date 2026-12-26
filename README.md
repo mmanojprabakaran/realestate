@@ -32,10 +32,11 @@ Run every 5 minutes to publish scheduled properties and dispatch follow-up due/o
 
 ## 3. Admin Mobile App (React Native + Expo)
 
-Switch to Node 20+ (e.g. `nvm use 20.20.0`):
+Use **Node.js 20.20.0** (minimum **20.18.0**). Full new-laptop setup, SDK versions, and run steps: [`mobile/NEW_LAPTOP_SETUP.md`](mobile/NEW_LAPTOP_SETUP.md).
 
 ```bash
 cd mobile
+nvm use 20.20.0
 npm install
 npx expo start
 ```
